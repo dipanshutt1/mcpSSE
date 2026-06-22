@@ -118,7 +118,7 @@ app.post('/messages', async (req, res) => {
   }
 
   try {
-    await transport.handlePostMessage(req, res);
+    await transport.handlePostMessage(req, res, req.body);
   } catch (err) {
     console.error('[/messages]', err.message);
     if (!res.headersSent) res.status(500).json({ error: err.message });
