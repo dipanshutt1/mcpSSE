@@ -87,7 +87,7 @@ app.get('/mcp', requireApiKey, async (req, res) => {
   }
 });
 
-app.get('/sse', requireApiKey, async (req, res) => {
+app.get('/sse', async (req, res) => {
   try {
     const transport = new SSEServerTransport('/messages', res);
     sseSessions.set(transport.sessionId, transport);
@@ -109,7 +109,7 @@ app.get('/sse', requireApiKey, async (req, res) => {
 });
 
 
-app.post('/messages', requireApiKey, async (req, res) => {
+app.post('/messages', async (req, res) => {
   const sessionId = req.query.sessionId;
   const transport = sseSessions.get(sessionId);
 

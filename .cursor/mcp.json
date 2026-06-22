@@ -7,10 +7,7 @@
     },
     "userdb-remote": {
       "type": "sse",
-      "url": "https://mcp-sse--deepanshu36.replit.app/sse",
-      "headers": {
-        "Authorization": "Bearer mcpDemo123"
-      }
+      "url": "https://mcp-sse--deepanshu36.replit.app/sse"
     }
   }
 }
