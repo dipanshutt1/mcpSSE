@@ -4,6 +4,13 @@
       "type": "stdio",
       "command": "node",
       "args": ["${workspaceFolder}/userdb-mcp/server.js"]
+    },
+    "userdb-remote": {
+      "type": "sse",
+      "url": "https://mcp-sse--deepanshu36.replit.app/sse",
+      "headers": {
+        "Authorization": "Bearer mcpDemo123"
+      }
     }
   }
 }

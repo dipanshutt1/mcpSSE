@@ -56,10 +56,6 @@ function requireApiKey(req, res, next) {
   next();
 }
 
-/**
- * POST /mcp — Streamable HTTP (modern clients, e.g. Claude Desktop, custom integrations).
- * A new server instance per request keeps this stateless and Replit/Railway-friendly.
- */
 app.post('/mcp', requireApiKey, async (req, res) => {
   try {
     const server = setupServer();
@@ -91,11 +87,6 @@ app.get('/mcp', requireApiKey, async (req, res) => {
   }
 });
 
-/**
- * GET /sse — Legacy SSE transport.
- * Cursor uses this when mcp.json has "type": "sse".
- * Opens a persistent SSE stream; clients must POST messages to /messages?sessionId=...
- */
 app.get('/sse', requireApiKey, async (req, res) => {
   try {
     const transport = new SSEServerTransport('/messages', res);
@@ -117,10 +108,7 @@ app.get('/sse', requireApiKey, async (req, res) => {
   }
 });
 
-/**
- * POST /messages — Legacy SSE message delivery.
- * Clients send JSON-RPC messages here with ?sessionId=... to route to the right SSE stream.
- */
+
 app.post('/messages', requireApiKey, async (req, res) => {
   const sessionId = req.query.sessionId;
   const transport = sseSessions.get(sessionId);
@@ -152,9 +140,9 @@ app.get('/', (req, res) => {
   });
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`[userdb-mcp:http] Server running on http://0.0.0.0:${PORT}`);
-  console.log(`[userdb-mcp:http] Streamable HTTP: POST http://0.0.0.0:${PORT}/mcp`);
-  console.log(`[userdb-mcp:http] Legacy SSE:      GET  http://0.0.0.0:${PORT}/sse`);
+app.listen(PORT, () => {
+  console.log(`[userdb-mcp:http] Server running on http://localhost:${PORT}`);
+  console.log(`[userdb-mcp:http] Streamable HTTP: POST http://localhost:${PORT}/mcp`);
+  console.log(`[userdb-mcp:http] Legacy SSE:      GET  http://localhost:${PORT}/sse`);
   console.log(`[userdb-mcp:http] Auth: Bearer token or X-API-Key header required`);
 });
