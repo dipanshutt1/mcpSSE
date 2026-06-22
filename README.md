@@ -8,3 +8,6 @@ Cursor MCP for this repo is defined in [`.cursor/mcp.json`](.cursor/mcp.json) (s
 
 - `npm run userdb-mcp` — stdio server (for MCP hosts)
 - `npm run userdb-client` — demo client that spawns the server and calls tools
+
+
+////mcpDemo123

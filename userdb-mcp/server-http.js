@@ -26,10 +26,40 @@ const PORT = process.env.PORT || 3001;
 const sseSessions = new Map();
 
 /**
- * POST /mcp — Streamable HTTP (modern clients, e.g. Claude Desktop, custom integrations).
- * A new server instance per request keeps this stateless and Replit/Railway-friendly.
+ * API key authentication middleware for /mcp, /sse, and /messages routes.
+ * Accepts the key via:
+ *   - Authorization: Bearer <key>
+ *   - X-API-Key: <key>
  */
-app.post('/mcp', async (req, res) => {
+function requireApiKey(req, res, next) {
+  const apiKey = process.env.MCP_API_KEY;
+
+  if (!apiKey) {
+    console.warn('[auth] MCP_API_KEY is not set — rejecting all requests');
+    return res.status(503).json({ error: 'Server misconfigured: MCP_API_KEY not set' });
+  }
+
+  const authHeader = req.headers['authorization'];
+  const xApiKey = req.headers['x-api-key'];
+
+  let provided = null;
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    provided = authHeader.slice(7);
+  } else if (xApiKey) {
+    provided = xApiKey;
+  }
+
+  if (!provided || provided !== apiKey) {
+    return res.status(401).json({ error: 'Unauthorized: valid API key required' });
+  }
+
+  next();
+}
+
+/**
+ * POST /mcp — Streamable HTTP (modern clients, e.g. Claude Desktop, custom integrations).
+ */
+app.post('/mcp', requireApiKey, async (req, res) => {
   try {
     const server = setupServer();
     const transport = new StreamableHTTPServerTransport({
@@ -46,7 +76,7 @@ app.post('/mcp', async (req, res) => {
 /**
  * GET /mcp — Streamable HTTP SSE stream resume.
  */
-app.get('/mcp', async (req, res) => {
+app.get('/mcp', requireApiKey, async (req, res) => {
   try {
     const server = setupServer();
     const transport = new StreamableHTTPServerTransport({
@@ -63,9 +93,8 @@ app.get('/mcp', async (req, res) => {
 /**
  * GET /sse — Legacy SSE transport.
  * Cursor uses this when mcp.json has "type": "sse".
- * Opens a persistent SSE stream; clients must POST messages to /messages?sessionId=...
  */
-app.get('/sse', async (req, res) => {
+app.get('/sse', requireApiKey, async (req, res) => {
   try {
     const transport = new SSEServerTransport('/messages', res);
     sseSessions.set(transport.sessionId, transport);
@@ -88,9 +117,8 @@ app.get('/sse', async (req, res) => {
 
 /**
  * POST /messages — Legacy SSE message delivery.
- * Clients send JSON-RPC messages here with ?sessionId=... to route to the right SSE stream.
  */
-app.post('/messages', async (req, res) => {
+app.post('/messages', requireApiKey, async (req, res) => {
   const sessionId = req.query.sessionId;
   const transport = sseSessions.get(sessionId);
 
@@ -107,7 +135,7 @@ app.post('/messages', async (req, res) => {
 });
 
 /**
- * GET / — health check.
+ * GET / — health check (no auth required).
  */
 app.get('/', (req, res) => {
   res.json({
@@ -125,4 +153,5 @@ app.listen(PORT, () => {
   console.log(`[userdb-mcp:http] Server running on http://localhost:${PORT}`);
   console.log(`[userdb-mcp:http] Streamable HTTP: POST http://localhost:${PORT}/mcp`);
   console.log(`[userdb-mcp:http] Legacy SSE:      GET  http://localhost:${PORT}/sse`);
+  console.log(`[userdb-mcp:http] Auth: Bearer token or X-API-Key header required`);
 });
