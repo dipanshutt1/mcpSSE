@@ -12,7 +12,7 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { setupServer } from './server-core.js';
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 5000;
 
 const server = setupServer();
 
@@ -66,8 +66,8 @@ app.get('/', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`[userdb-mcp:http] Server running on http://localhost:${PORT}`);
-  console.log(`[userdb-mcp:http] MCP endpoint: http://localhost:${PORT}/mcp`);
-  console.log(`[userdb-mcp:http] Info: http://localhost:${PORT}/`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`[userdb-mcp:http] Server running on http://0.0.0.0:${PORT}`);
+  console.log(`[userdb-mcp:http] MCP endpoint: http://0.0.0.0:${PORT}/mcp`);
+  console.log(`[userdb-mcp:http] Info: http://0.0.0.0:${PORT}/`);
 });
