@@ -49,20 +49,14 @@ app.get('/mcp', async (req, res) => {
 });
 
 /**
- * GET / — health check / info (set `USERDB_EXPOSE_INFO=1` to enable; off by default in production).
+ * GET / — health check endpoint (always returns 200).
  */
 app.get('/', (req, res) => {
-  if (process.env.USERDB_EXPOSE_INFO !== '1') {
-    return res.status(404).json({ error: 'Not found' });
-  }
   res.json({
     name: 'userdb-mcp',
     transport: 'Streamable HTTP',
     endpoint: '/mcp',
-    usage: {
-      post: 'POST http://localhost:' + PORT + '/mcp (request + streaming response)',
-      get: 'GET http://localhost:' + PORT + '/mcp (resume SSE stream)',
-    },
+    status: 'ok',
   });
 });
 
