@@ -1,0 +1,87 @@
+[
+  
+  {
+    "newerID": "3320",
+    "username": "deepanshu@tothenew.com",
+    "firstName": "Deepanshu",
+    "middleName": null,
+    "lastName": null,
+    "trackable": true,
+    "designation": "Associate Technical Lead",
+    "profilePicURL": "https://newersworld-sf-static.tothenew.net/prod/profilePicFolder/e17d30aa-3fe1-4e03-9414-bc8f62bee453_2331-Deepanshu-PROFILEPICTURE.jpeg",
+    "competency": "JS",
+    "businessUnit": "EMEA"
+  },
+  {
+    "newerID": "3321",
+    "username": "deepanshu2@tothenew.com",
+    "firstName": "Deepanshu",
+    "middleName": null,
+    "lastName": null,
+    "trackable": true,
+    "designation": "Associate Technical Lead",
+    "profilePicURL": "https://newersworld-sf-static.tothenew.net/prod/profilePicFolder/e17d30aa-3fe1-4e03-9414-bc8f62bee453_2331-Deepanshu-PROFILEPICTURE.jpeg",
+    "competency": "JS",
+    "businessUnit": "ANZ"
+  },
+  {
+    "newerID": "2026",
+    "username": "tabish.khan@tothenew.com",
+    "firstName": "Khan",
+    "middleName": "Mohammed",
+    "lastName": "Tabish",
+    "trackable": true,
+    "designation": "Associate Technical Architect",
+    "profilePicURL": "https://newersworld-sf-static.tothenew.net/prod/profilePicFolder/4d7cac51-cb8d-47fa-9780-82547f6fb98e_141-Khan-Mohammed-Tabish-PROFILEPICTURE.jpeg",
+    "competency": "JS",
+    "businessUnit": "M&E - Tech"
+  },
+  {
+    "newerID": "5121",
+    "username": "abhimanyu.raizada@tothenew.com",
+    "firstName": "Abhimanyu",
+    "middleName": null,
+    "lastName": "Raizada",
+    "trackable": true,
+    "designation": "Senior Software Engineer",
+    "profilePicURL": "https://newersworld-sf-static.tothenew.net/prod/profilePicFolder/b6f5b192-1069-4326-a6bd-b753c6803297_4140-Abhimanyu-Raizada-PROFILEPICTURE.jpeg",
+    "competency": "JS",
+    "businessUnit": "Americas"
+  },
+  {
+    "newerID": "2191",
+    "username": "pooja.garg@tothenew.com",
+    "firstName": "Pooja",
+    "middleName": null,
+    "lastName": "Garg",
+    "trackable": true,
+    "designation": "Technical Lead",
+    "profilePicURL": "https://newersworld-sf-static.tothenew.net/prod/profilePicFolder/4ff28356-fad7-4c35-9dd9-726be7a572de_pooja.garg@tothenew.com.jpg",
+    "competency": "JS",
+    "businessUnit": "Australia & New Zealand (ANZ)"
+  },
+  {
+    "newerID": "3673",
+    "username": "avinash.arora@tothenew.com",
+    "firstName": "Avinash",
+    "middleName": null,
+    "lastName": "Arora",
+    "trackable": true,
+    "designation": "Senior Technical Manager",
+    "profilePicURL": "https://newersworld-sf-static.tothenew.net/prod/profilePicFolder/34a6c264-68d7-4f0c-8956-219bca3765c4_Avinash-Arora-Profile-Pitcure.jpeg",
+    "competency": "JS",
+    "businessUnit": "M&E - Tech"
+  },
+  {
+    "newerID": "5136",
+    "username": "saurabh.kumar2@tothenew.com",
+    "firstName": "Saurabh",
+    "middleName": null,
+    "lastName": "Kumar",
+    "trackable": true,
+    "designation": "Technical Lead",
+    "profilePicURL": "https://newersworld-sf-static.tothenew.net/prod/profilePicFolder/2fe47e82-9e28-4812-954a-76f16d130470_4155-Saurabh-Kumar-PROFILEPICTURE.jpeg",
+    "competency": "JS",
+    "businessUnit": "M&E - Tech"
+  }
+]

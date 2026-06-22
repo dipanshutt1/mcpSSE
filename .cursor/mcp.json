@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "userdb": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/userdb-mcp/server.js"]
+    }
+  }
+}
